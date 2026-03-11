@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PageTurn — College Textbook Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F3EC;
+      --ink: #1A1612;
+      --warm: #C8A96A;
+      --muted: #8A7F74;
+      --light: #EDE8DF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(247,243,236,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26,22,18,0.08);
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--warm); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.875rem; letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--ink); color: var(--cream);
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      font-size: 0.85rem; font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--warm); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 4rem 4rem;
+      gap: 4rem;
+    }
+
+    .hero-text { animation: fadeUp 1s 0.2s ease both; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--warm); font-weight: 500; margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 2rem; height: 1px; background: var(--warm);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--warm);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+    .btn-primary {
+      background: var(--ink); color: var(--cream);
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--warm); transform: translateY(-2px); }
+
+    .btn-secondary {
+      color: var(--ink); font-size: 0.9rem;
+      text-decoration: none; font-weight: 500;
+      display: flex; align-items: center; gap: 0.4rem;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--warm); border-color: var(--warm); }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      animation: fadeUp 1s 0.4s ease both;
+      position: relative;
+    }
+
+    .book-stack {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .book {
+      border-radius: 4px;
+      position: absolute;
+    }
+
+    .book-base {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .book-1 {
+      background: var(--ink);
+      transform: rotate(-6deg) translateX(-20px);
+      top: 10px; left: 10px;
+      width: 80%; aspect-ratio: 3/4;
+      border-radius: 6px;
+      position: absolute;
+    }
+    .book-2 {
+      background: #2D2926;
+      transform: rotate(3deg) translateX(10px);
+      position: absolute;
+      top: 5px; left: 5px;
+      width: 80%; aspect-ratio: 3/4;
+      border-radius: 6px;
+    }
+
+    .card-main {
+      background: var(--light);
+      border: 1px solid rgba(26,22,18,0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-tag {
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--warm); font-weight: 500; margin-bottom: 0.75rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .card-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; }
+
+    .card-row {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .card-price-original {
+      font-size: 0.8rem; color: var(--muted);
+      text-decoration: line-through;
+    }
+    .card-price-new {
+      font-size: 1.5rem; font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--warm);
+    }
+    .card-badge {
+      background: #E8F5E9; color: #2E7D32;
+      font-size: 0.7rem; font-weight: 500;
+      padding: 0.3rem 0.6rem; border-radius: 20px;
+    }
+
+    .floating-stats {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: white;
+      border: 1px solid rgba(26,22,18,0.08);
+      border-radius: 10px;
+      padding: 1rem 1.4rem;
+      display: flex; gap: 1.5rem;
+      box-shadow: 0 8px 32px rgba(26,22,18,0.08);
+      z-index: 3;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--ink);
+    }
+    .stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; }
+
+    /* INTRO */
+    .intro {
+      padding: 7rem 4rem;
+      background: var(--light);
+      border-top: 1px solid rgba(26,22,18,0.08);
+    }
+
+    .intro-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 4rem; margin-bottom: 4rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(26,22,18,0.1);
+    }
+
+    .intro-header-left { flex: 1; }
+    .intro-header-right {
+      flex: 1;
+      background: var(--cream);
+      border: 1px solid rgba(26,22,18,0.08);
+      border-radius: 8px;
+      padding: 2rem;
+    }
+
+    .intro-note {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .intro-note strong {
+      color: var(--ink);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    .intro-blocks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: rgba(26,22,18,0.08);
+      margin-bottom: 3rem;
+    }
+
+    .intro-block {
+      background: var(--light);
+      padding: 2.5rem;
+      transition: background 0.2s;
+    }
+    .intro-block:hover { background: var(--cream); }
+
+    .intro-block-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--warm); font-weight: 500; margin-bottom: 1rem;
+    }
+    .intro-block-label .alpha-tag {
+      background: var(--warm); color: var(--cream);
+      width: 1.4rem; height: 1.4rem;
+      border-radius: 3px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700;
+    }
+
+    .intro-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .intro-block p {
+      font-size: 0.875rem; line-height: 1.75; color: var(--muted);
+    }
+
+    .intro-block ul {
+      list-style: none; margin-top: 0.8rem;
+    }
+    .intro-block ul li {
+      font-size: 0.85rem; line-height: 1.7; color: var(--muted);
+      padding-left: 1.2rem; position: relative;
+    }
+    .intro-block ul li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--warm); font-size: 0.75rem;
+    }
+
+    /* ROADMAP */
+    .roadmap-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .roadmap-card {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .roadmap-card:hover { transform: translateY(-4px); }
+
+    .roadmap-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--warm);
+    }
+
+    .roadmap-week {
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--warm); font-weight: 500; margin-bottom: 0.5rem;
+    }
+
+    .roadmap-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .roadmap-tag {
+      display: inline-block;
+      background: rgba(200,169,106,0.15);
+      color: var(--warm);
+      font-size: 0.7rem; font-weight: 500;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .roadmap-card p {
+      font-size: 0.82rem; line-height: 1.7;
+      color: rgba(247,243,236,0.5);
+    }
+
+    .roadmap-num {
+      position: absolute; bottom: 1.5rem; right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; font-weight: 900;
+      color: rgba(247,243,236,0.04);
+      line-height: 1;
+    }
+
+    @media (max-width: 900px) {
+      .intro { padding: 4rem 1.5rem; }
+      .intro-header { flex-direction: column; gap: 1.5rem; }
+      .intro-blocks { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 7rem 4rem;
+      background: var(--ink);
+      color: var(--cream);
+      animation: fadeUp 1s ease both;
+    }
+
+    .features-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 4rem;
+      border-bottom: 1px solid rgba(247,243,236,0.1);
+      padding-bottom: 2rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--warm); font-weight: 500; margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .features-header p {
+      max-width: 340px;
+      color: rgba(247,243,236,0.5);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .feature-item {
+      padding: 2.5rem;
+      border-right: 1px solid rgba(247,243,236,0.08);
+      border-top: 1px solid rgba(247,243,236,0.08);
+      transition: background 0.2s;
+    }
+    .feature-item:hover { background: rgba(247,243,236,0.04); }
+    .feature-item:nth-child(3n) { border-right: none; }
+
+    .feature-icon {
+      width: 2.5rem; height: 2.5rem;
+      background: rgba(200,169,106,0.15);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+    }
+
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-desc {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: rgba(247,243,236,0.5);
+    }
+
+    /* HOW IT WORKS */
+    .how {
+      padding: 7rem 4rem;
+      background: var(--cream);
+    }
+
+    .how-header { text-align: center; margin-bottom: 5rem; }
+    .how-header .section-label { display: block; }
+    .how-header h2 { margin: 0 auto; max-width: 500px; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(26,22,18,0.08);
+    }
+
+    .step {
+      background: var(--cream);
+      padding: 3rem 2.5rem;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .step:hover { background: var(--light); }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; font-weight: 900;
+      color: rgba(26,22,18,0.06);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      font-size: 0.875rem; line-height: 1.7; color: var(--muted);
+    }
+
+    /* PRICING */
+    .pricing {
+      padding: 7rem 4rem;
+      background: var(--light);
+    }
+    .pricing-inner {
+      max-width: 780px; margin: 0 auto; text-align: center;
+    }
+    .pricing-card {
+      background: var(--ink); color: var(--cream);
+      border-radius: 12px; padding: 3.5rem;
+      margin-top: 3rem; position: relative; overflow: hidden;
+    }
+    .pricing-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--warm);
+    }
+    .pricing-percent {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem; font-weight: 900; line-height: 1;
+      color: var(--warm); margin-bottom: 0.5rem;
+    }
+    .pricing-percent sup { font-size: 2.5rem; vertical-align: super; }
+    .pricing-tagline {
+      font-size: 1.1rem; font-weight: 500; margin-bottom: 1rem;
+    }
+    .pricing-desc {
+      font-size: 0.9rem; line-height: 1.75;
+      color: rgba(247,243,236,0.55); max-width: 480px; margin: 0 auto 2rem;
+    }
+    .pricing-compare {
+      display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+      border-top: 1px solid rgba(247,243,236,0.1); padding-top: 2rem;
+    }
+    .compare-item { text-align: center; }
+    .compare-platform { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(247,243,236,0.4); margin-bottom: 0.3rem; }
+    .compare-fee { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+    .compare-fee.ours { color: var(--warm); }
+    .compare-fee.theirs { color: rgba(247,243,236,0.35); text-decoration: line-through; }
+    .pricing-example {
+      margin-top: 1.5rem; font-size: 0.8rem;
+      color: rgba(247,243,236,0.35); font-style: italic;
+    }
+
+    @media (max-width: 900px) {
+      .pricing { padding: 4rem 1.5rem; }
+      .pricing-card { padding: 2rem 1.5rem; }
+      .pricing-percent { font-size: 4rem; }
+    }
+
+    /* CTA STRIP */
+    .cta-strip {
+      padding: 5rem 4rem;
+      background: var(--warm);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+      color: var(--ink);
+      max-width: 500px;
+    }
+
+    .cta-strip .btn-outline {
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .cta-strip .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: rgba(247,243,236,0.4);
+      padding: 2.5rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem;
+    }
+    footer .nav-logo { color: var(--cream); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+      .hero-visual { display: none; }
+      .features { padding: 4rem 1.5rem; }
+      .features-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .feature-item { border-right: none; }
+      .how { padding: 4rem 1.5rem; }
+      .steps { grid-template-columns: 1fr; }
+      .cta-strip { padding: 3rem 1.5rem; flex-direction: column; align-items: flex-start; }
+      footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Page<span>Turn</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#sell">Sell Books</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">The Smart Way to Buy & Sell</div>
+    <h1>Textbooks that <em>don't</em> break the bank</h1>
+    <p class="hero-sub">PageTurn connects college students buying and selling used textbooks. Save up to 80% versus retail — meet up on campus, no shipping needed. We only take 1% of the final sale.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Browse Textbooks</a>
+      <a href="#sell" class="btn-secondary">List your books →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="book-stack">
+      <div class="book-1"></div>
+      <div class="book-2"></div>
+      <div class="card-main">
+        <div class="card-tag">📚 Biology · 3rd Edition</div>
+        <div class="card-title">Campbell Biology</div>
+        <div class="card-sub">Reece, Urry, Cain et al. — Good Condition</div>
+        <div class="card-row">
+          <div>
+            <div class="card-price-original">$289 new</div>
+            <div class="card-price-new">$54</div>
+          </div>
+          <div class="card-badge">✓ Available</div>
+        </div>
+      </div>
+      <div class="floating-stats">
+        <div class="stat">
+          <div class="stat-num">12k+</div>
+          <div class="stat-label">Listings</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">80%</div>
+          <div class="stat-label">Avg. Saved</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Campuses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features reveal" id="features">
+  <div class="features-header">
+    <div>
+      <div class="section-label">Why PageTurn</div>
+      <h2>Everything you need,<br/>nothing you don't</h2>
+    </div>
+    <p>A marketplace built specifically for students — fast, safe, and straightforward.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">🔍</div>
+      <div class="feature-title">Search by ISBN or Course</div>
+      <div class="feature-desc">Find exactly the edition you need by ISBN, course code, or professor name. No more hunting through irrelevant results.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🏫</div>
+      <div class="feature-title">Campus-Local First</div>
+      <div class="feature-desc">Browse listings from students at your own campus first for fast, easy in-person exchange — no shipping hassle.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💸</div>
+      <div class="feature-title">Fair Pricing Tools</div>
+      <div class="feature-desc">Auto-suggested prices based on edition, condition, and local demand so buyers get deals and sellers get fair value.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Verified Student Profiles</div>
+      <div class="feature-desc">All users verify with a .edu email. Trade with confidence knowing you're dealing with real students, not scalpers.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🤝</div>
+      <div class="feature-title">In-Person Meetup</div>
+      <div class="feature-desc">Once a deal is agreed, buyers and sellers coordinate a safe, convenient on-campus meetup. No shipping, no waiting — just a quick handoff.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💰</div>
+      <div class="feature-title">Just 1% Platform Fee</div>
+      <div class="feature-desc">We take only 1% of the final sale price — that's it. No listing fees, no hidden charges. Sellers keep 99% of what they earn.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how reveal" id="how">
+  <div class="how-header">
+    <span class="section-label">Simple Process</span>
+    <h2>Buy or sell in three easy steps</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Create your account</div>
+      <div class="step-desc">Sign up with your college email to join your campus marketplace. It takes under a minute.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Browse or list</div>
+      <div class="step-desc">Search for books you need, or snap a photo and list the ones you're done with — all in the same place.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Meet up & exchange</div>
+      <div class="step-desc">Coordinate a safe on-campus handoff. Once the buyer confirms receipt, the seller gets paid — minus our tiny 1% fee.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing reveal" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label" style="display:block; margin-bottom:0.5rem;">Simple, Transparent Pricing</div>
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.8rem,2.8vw,2.6rem); font-weight:700; letter-spacing:-0.02em;">
+      We only win when you do
+    </h2>
+    <div class="pricing-card">
+      <div class="pricing-percent"><sup>%</sup>1</div>
+      <div class="pricing-tagline">of the final sale price. That's all we ever take.</div>
+      <p class="pricing-desc">
+        No listing fees. No monthly subscriptions. No surprise charges. PageTurn earns a tiny 1% only when a sale is successfully completed — just like eBay or Facebook Marketplace, but far cheaper.
+      </p>
+      <div class="pricing-compare">
+        <div class="compare-item">
+          <div class="compare-platform">PageTurn</div>
+          <div class="compare-fee ours">1%</div>
+        </div>
+        <div class="compare-item">
+          <div class="compare-platform">eBay</div>
+          <div class="compare-fee theirs">~13%</div>
+        </div>
+        <div class="compare-item">
+          <div class="compare-platform">Facebook Marketplace</div>
+          <div class="compare-fee theirs">5%</div>
+        </div>
+        <div class="compare-item">
+          <div class="compare-platform">Campus Bookstore</div>
+          <div class="compare-fee theirs">Retail price</div>
+        </div>
+      </div>
+      <div class="pricing-example">Example: sell a $60 textbook → you keep $59.40. We earn $0.60.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip reveal" id="sell">
+  <h2>Ready to stop overpaying for textbooks?</h2>
+  <a href="#" class="btn-outline">Join PageTurn Free →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="nav-logo">Page<span style="color:var(--warm)">Turn</span></a>
+  <span>© 2026 PageTurn. A marketplace for students, by students.</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
